@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  laravel_10:
+    build:
+      context: .
+      dockerfile: .docker/service/Dockerfile
+    container_name: laravel_10
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "9001:9000"
+    networks:
+      - laravel_10_network
+    depends_on:
+      - laravel_10_mysql
+
+  laravel_10_nginx:
+    image: nginx:alpine
+    container_name: laravel_10_nginx
+    restart: unless-stopped
+    ports:
+      - "6010:80"
+    volumes:
+      - .:/var/www/html
+      - ./.docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - laravel_10_network
+    depends_on:
+      - laravel_10
+
+  laravel_10_mysql:
+    image: mysql:8.0
+    container_name: laravel_10_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: laravel_10
+      MYSQL_ROOT_PASSWORD: 123456
+    volumes:
+      - laravel_10_dbdata:/var/lib/mysql
+    ports:
+      - "3308:3306"
+    networks:
+      - laravel_10_network
+
+networks:
+  laravel_10_network:
+
+volumes:
+  laravel_10_dbdata:
