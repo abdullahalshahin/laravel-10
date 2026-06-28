@@ -11,4 +11,20 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    
+    // ---------------------------------------------------------
+    // Docker Development Only
+    // Uncomment this section when running Vite inside Docker.
+    // Comment it out when running Vite directly on your host OS.
+    // ---------------------------------------------------------
+
+    // server: {
+    //     host: '0.0.0.0',
+    //     port: 5173,
+    //     strictPort: true,
+    //     hmr: {
+    //         host: 'localhost',
+    //         port: 5173,
+    //     },
+    // },
 });
